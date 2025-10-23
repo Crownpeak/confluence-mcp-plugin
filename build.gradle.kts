@@ -25,6 +25,7 @@ val fsRuntimeVersion = project.property("firstSpirit.version") as String
 
 dependencies {
     compileOnly(group = "de.espirit.firstspirit", name = "fs-isolated-runtime", version = fsRuntimeVersion)
+    fsModuleCompile(group = "com.fasterxml.jackson.core", name = "jackson-databind", version = "2.20.0")
 }
 
 /*
@@ -36,6 +37,13 @@ firstSpiritModule {
     displayName = project.property("firstSpiritModule.displayName") as String
     description = project.property("firstSpiritModule.description") as String
     vendor = project.property("firstSpiritModule.vendor") as String
+}
+
+/**
+ * Ensure compliance with FirstSpirit Module build
+ */
+tasks.check {
+    dependsOn(tasks.checkCompliance)
 }
 
 /*
